@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Calculator - Calculate & Reduce Your Environmental Impact</title>
+    <meta name="description"
+        content="Calculate your carbon footprint and discover personalized ways to reduce your environmental impact. Get actionable insights and offset solutions.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span class="logo-text">EcoFootprint</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#calculator" class="nav-link">Calculator</a></li>
+                    <li><a href="#theory" class="nav-link">Learn</a></li>
+                    <li><a href="#solutions" class="nav-link">Solutions</a></li>
+                </ul>
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
+                    <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M12 1V3M12 21V23M23 12H21M3 12H1M20.49 20.49L19.07 19.07M4.93 4.93L3.51 3.51M20.49 3.51L19.07 4.93M4.93 19.07L3.51 20.49"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Calculate Your Impact.</span><br>
+                    <span class="hero-subtitle">Protect Our Planet.</span>
+                </h1>
+                <p class="hero-description">
+                    Every action counts. Measure your carbon footprint and discover personalized ways to reduce your
+                    environmental impact. Join millions taking action for a sustainable future.
+                </p>
+                <div class="hero-cta">
+                    <a href="#calculator" class="btn btn-primary btn-large">
+                        Start Calculator
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="#theory" class="btn btn-secondary btn-large">Learn More</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">4.8 tons</div>
+                        <div class="stat-label">Global Average CO₂/year</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2 tons</div>
+                        <div class="stat-label">Sustainable Target</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">60%</div>
+                        <div class="stat-label">Reduction Needed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theory Section -->
+    <section id="theory" class="theory-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Understanding Carbon Footprint</h2>
+                <p class="section-subtitle">The science behind your environmental impact</p>
+            </div>
+
+            <div class="theory-grid">
+                <div class="theory-card">
+                    <div class="theory-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                            <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3>What is Carbon Footprint?</h3>
+                    <p>Your carbon footprint is the total amount of greenhouse gases (primarily CO₂) generated by your
+                        actions. It includes direct emissions from burning fossil fuels and indirect emissions from the
+                        production and transportation of goods you consume.</p>
+                </div>
+
+                <div class="theory-card">
+                    <div class="theory-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3>Why It Matters</h3>
+                    <p>Climate change is accelerating. Global temperatures have risen 1.1°C since pre-industrial times.
+                        To limit warming to 1.5°C, we must reduce individual footprints from 4.8 to 2 tons CO₂/year by
+                        2030.</p>
+                </div>
+
+                <div class="theory-card">
+                    <div class="theory-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 3V21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M7 16L12 11L16 15L21 10" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3>Major Contributors</h3>
+                    <p>Transportation (29%), electricity (25%), food (18%), and goods/services (28%) make up your
+                        footprint. Small changes in these areas create significant impact when multiplied across
+                        millions of people.</p>
+                </div>
+
+                <div class="theory-card">
+                    <div class="theory-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3>Your Impact</h3>
+                    <p>Individual actions matter. If everyone reduced their footprint by 25%, we'd prevent 2 billion
+                        tons of CO₂ annually - equivalent to taking 400 million cars off the road.</p>
+                </div>
+            </div>
+
+            <div class="info-banner">
+                <div class="info-banner-content">
+                    <h3>The 1.5°C Challenge</h3>
+                    <p>To avoid catastrophic climate change, we must limit global warming to 1.5°C above pre-industrial
+                        levels. This requires reducing global emissions by 45% by 2030 and reaching net-zero by 2050.
+                        Every ton of CO₂ you save contributes to this critical goal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Calculate Your Carbon Footprint</h2>
+                <p class="section-subtitle">Get personalized insights in under 3 minutes</p>
+            </div>
+
+            <div class="calculator-container">
+                <div class="calculator-form">
+                    <!-- Transportation -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">🚗</div>
+                            <h3>Transportation</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="carMiles">Car Kilometers per Year</label>
+                            <input type="number" id="carMiles" placeholder="e.g., 19312" value="0">
+                            <span class="input-hint">Average: 19,312 km/year</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="carEfficiency">Car Fuel Efficiency (km/L)</label>
+                            <input type="number" id="carEfficiency" placeholder="e.g., 10.6" value="10.6">
+                            <span class="input-hint">Average: 10.6 km/L</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="flights">Short Flights per Year (< 4 hours)</label>
+                                    <input type="number" id="flights" placeholder="e.g., 4" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="longFlights">Long Flights per Year (> 4 hours)</label>
+                            <input type="number" id="longFlights" placeholder="e.g., 2" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="publicTransit">Public Transit Kilometers per Week</label>
+                            <input type="number" id="publicTransit" placeholder="e.g., 80" value="0">
+                            <span class="input-hint">Bus, train, subway combined</span>
+                        </div>
+                    </div>
+
+                    <!-- Energy -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">⚡</div>
+                            <h3>Home Energy</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="electricity">Monthly Electricity (kWh)</label>
+                            <input type="number" id="electricity" placeholder="e.g., 900" value="0">
+                            <span class="input-hint">Check your utility bill. Average: 900 kWh/month</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="naturalGas">Monthly Natural Gas (therms)</label>
+                            <input type="number" id="naturalGas" placeholder="e.g., 40" value="0">
+                            <span class="input-hint">Average: 40 therms/month</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="renewableEnergy">Renewable Energy %</label>
+                            <input type="number" id="renewableEnergy" placeholder="e.g., 0" value="0" min="0" max="100">
+                            <span class="input-hint">Solar, wind, or green energy plan</span>
+                        </div>
+                    </div>
+
+                    <!-- Food -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">🍽️</div>
+                            <h3>Diet & Food</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="diet">Diet Type</label>
+                            <select id="diet">
+                                <option value="meat-heavy">Meat Heavy (daily red meat)</option>
+                                <option value="average" selected>Average (meat few times/week)</option>
+                                <option value="low-meat">Low Meat (mostly poultry/fish)</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="localFood">Local/Organic Food %</label>
+                            <input type="number" id="localFood" placeholder="e.g., 20" value="0" min="0" max="100">
+                            <span class="input-hint">Farmers markets, local produce</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="foodWaste">Food Waste Level</label>
+                            <select id="foodWaste">
+                                <option value="high">High (often throw away food)</option>
+                                <option value="average" selected>Average</option>
+                                <option value="low">Low (minimal waste)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Consumption -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">🛍️</div>
+                            <h3>Consumption & Lifestyle</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shopping">Monthly Shopping Spending (₹)</label>
+                            <input type="number" id="shopping" placeholder="e.g., 41500" value="0">
+                            <span class="input-hint">Clothes, electronics, household items</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recycling">Recycling Habits</label>
+                            <select id="recycling">
+                                <option value="none">Rarely recycle</option>
+                                <option value="some">Sometimes recycle</option>
+                                <option value="most" selected>Recycle most items</option>
+                                <option value="all">Recycle & compost everything</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="householdSize">Household Size</label>
+                            <input type="number" id="householdSize" placeholder="e.g., 3" value="1" min="1">
+                            <span class="input-hint">Number of people in your home</span>
+                        </div>
+                    </div>
+
+                    <!-- Water Usage -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">💧</div>
+                            <h3>Water Usage</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="waterUsage">Monthly Water Consumption (liters)</label>
+                            <input type="number" id="waterUsage" placeholder="e.g., 15000" value="0">
+                            <span class="input-hint">Average household: 15,000 L/month</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="waterHeating">Water Heating Method</label>
+                            <select id="waterHeating">
+                                <option value="electric">Electric</option>
+                                <option value="gas" selected>Natural Gas</option>
+                                <option value="solar">Solar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Waste Generation -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">🗑️</div>
+                            <h3>Waste Generation</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="plasticWaste">Weekly Plastic Waste (kg)</label>
+                            <input type="number" id="plasticWaste" placeholder="e.g., 2" value="0">
+                            <span class="input-hint">Packaging, bottles, bags</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eWaste">Annual E-Waste (devices)</label>
+                            <input type="number" id="eWaste" placeholder="e.g., 2" value="0">
+                            <span class="input-hint">Old phones, laptops, electronics</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wasteRecycling">Waste Recycling Rate</label>
+                            <select id="wasteRecycling">
+                                <option value="0">0% - No recycling</option>
+                                <option value="25">25% - Minimal recycling</option>
+                                <option value="50" selected>50% - Moderate recycling</option>
+                                <option value="75">75% - Good recycling</option>
+                                <option value="90">90% - Excellent recycling</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Clothing & Fashion -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">👕</div>
+                            <h3>Clothing & Fashion</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clothingPurchases">Monthly Clothing Purchases (items)</label>
+                            <input type="number" id="clothingPurchases" placeholder="e.g., 2" value="0">
+                            <span class="input-hint">New clothes, shoes, accessories</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fashionType">Fashion Type</label>
+                            <select id="fashionType">
+                                <option value="fast">Fast Fashion (cheap, frequent)</option>
+                                <option value="average" selected>Average</option>
+                                <option value="sustainable">Sustainable/Secondhand</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Pet Footprint -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">🐾</div>
+                            <h3>Pet Footprint</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="petType">Pet Type</label>
+                            <select id="petType">
+                                <option value="none" selected>No pets</option>
+                                <option value="small">Small (cat, small dog)</option>
+                                <option value="medium">Medium (medium dog)</option>
+                                <option value="large">Large (large dog)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="petFood">Pet Food Type</label>
+                            <select id="petFood">
+                                <option value="conventional" selected>Conventional</option>
+                                <option value="premium">Premium/Organic</option>
+                                <option value="raw">Raw/Homemade</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Digital Consumption -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            <div class="form-section-icon">📱</div>
+                            <h3>Digital Consumption</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="streamingHours">Daily Streaming Hours (video)</label>
+                            <input type="number" id="streamingHours" placeholder="e.g., 3" value="0">
+                            <span class="input-hint">Netflix, YouTube, etc.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cloudStorage">Cloud Storage (GB)</label>
+                            <input type="number" id="cloudStorage" placeholder="e.g., 100" value="0">
+                            <span class="input-hint">Google Drive, iCloud, Dropbox</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="devices">Number of Digital Devices</label>
+                            <input type="number" id="devices" placeholder="e.g., 5" value="0">
+                            <span class="input-hint">Phones, laptops, tablets, smart home</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large btn-calculate" onclick="calculateFootprint()">
+                        Calculate My Footprint
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h2>Your Carbon Footprint Results</h2>
+                    <button class="btn btn-secondary" onclick="resetCalculator()">Recalculate</button>
+                </div>
+
+                <div class="results-main">
+                    <div class="result-card result-card-primary">
+                        <div class="result-label">Your Annual Carbon Footprint</div>
+                        <div class="result-value" id="totalFootprint">0</div>
+                        <div class="result-unit">tons CO₂/year</div>
+                        <div class="result-comparison" id="comparison"></div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Per Person</div>
+                        <div class="result-value" id="perPerson">0</div>
+                        <div class="result-unit">tons CO₂/year</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">vs. Sustainable Target</div>
+                        <div class="result-value" id="vsTarget">0%</div>
+                        <div class="result-unit">above target</div>
+                    </div>
+                </div>
+
+                <div class="breakdown-section">
+                    <h3>Emissions Breakdown</h3>
+                    <div class="chart-container">
+                        <canvas id="breakdownChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="recommendations" class="recommendations-section"></div>
+
+                <!-- History Section -->
+                <div class="history-section" style="margin-top: var(--spacing-2xl);">
+                    <div class="history-header">
+                        <h3>Calculation History</h3>
+                        <button class="btn btn-secondary" onclick="clearHistory()">Clear History</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="historyChart"></canvas>
+                    </div>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="export-section" style="margin-top: var(--spacing-xl); text-align: center;">
+                    <button class="btn btn-primary" onclick="window.print()">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M6 9V2H18V9M6 18H4C3.46957 18 2.96086 17.7893 2.58579 17.4142C2.21071 17.0391 2 16.5304 2 16V11C2 10.4696 2.21071 9.96086 2.58579 9.58579C2.96086 9.21071 3.46957 9 4 9H20C20.5304 9 21.0391 9.21071 21.4142 9.58579C21.7893 9.96086 22 10.4696 22 11V16C22 16.5304 21.7893 17.0391 21.4142 17.4142C21.0391 17.7893 20.5304 18 20 18H18M6 14H18V22H6V14Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Export to PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="solutions-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How to Reduce Your Carbon Footprint</h2>
+                <p class="section-subtitle">Practical actions for immediate impact</p>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">🚲</div>
+                    <h3>Transportation</h3>
+                    <ul class="solution-list">
+                        <li><strong>Walk, bike, or use public transit</strong> - Saves 2.4 tons CO₂/year</li>
+                        <li><strong>Carpool or rideshare</strong> - Reduces emissions by 50%</li>
+                        <li><strong>Drive electric or hybrid</strong> - Cuts emissions by 60-80%</li>
+                        <li><strong>Combine errands</strong> - Reduce unnecessary trips</li>
+                        <li><strong>Fly less, choose direct flights</strong> - One transatlantic flight = 1.6 tons CO₂
+                        </li>
+                        <li><strong>Maintain your car</strong> - Proper tire pressure improves efficiency 3%</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">💡</div>
+                    <h3>Home Energy</h3>
+                    <ul class="solution-list">
+                        <li><strong>Switch to LED bulbs</strong> - Saves 0.5 tons CO₂/year</li>
+                        <li><strong>Use programmable thermostat</strong> - Reduce heating/cooling 10-30%</li>
+                        <li><strong>Unplug devices</strong> - Phantom power costs ₹8,300-16,600/year</li>
+                        <li><strong>Install solar panels</strong> - Offset 3-4 tons CO₂/year</li>
+                        <li><strong>Improve insulation</strong> - Cut heating costs 20-30%</li>
+                        <li><strong>Use renewable energy</strong> - Switch to green power plan</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">🌱</div>
+                    <h3>Food Choices</h3>
+                    <ul class="solution-list">
+                        <li><strong>Eat less red meat</strong> - Saves 0.8 tons CO₂/year</li>
+                        <li><strong>Choose plant-based meals</strong> - Vegan diet cuts food emissions 73%</li>
+                        <li><strong>Buy local & seasonal</strong> - Reduces transportation emissions</li>
+                        <li><strong>Reduce food waste</strong> - 1/3 of food is wasted globally</li>
+                        <li><strong>Compost organic waste</strong> - Prevents methane from landfills</li>
+                        <li><strong>Grow your own food</strong> - Zero food miles</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">♻️</div>
+                    <h3>Consumption</h3>
+                    <ul class="solution-list">
+                        <li><strong>Buy less, choose quality</strong> - Fast fashion = 10% global emissions</li>
+                        <li><strong>Buy secondhand</strong> - Extends product life, reduces waste</li>
+                        <li><strong>Recycle properly</strong> - Saves 2.4 tons CO₂/ton of waste</li>
+                        <li><strong>Avoid single-use plastics</strong> - Use reusable bags, bottles, containers</li>
+                        <li><strong>Repair instead of replace</strong> - Extends product lifespan</li>
+                        <li><strong>Support sustainable brands</strong> - Vote with your wallet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="action-banner">
+                <h3>Quick Wins: Start Today</h3>
+                <div class="quick-actions">
+                    <div class="quick-action">
+                        <div class="quick-action-icon">✓</div>
+                        <div class="quick-action-text">Replace 5 bulbs with LEDs</div>
+                        <div class="quick-action-impact">-100 kg CO₂/year</div>
+                    </div>
+                    <div class="quick-action">
+                        <div class="quick-action-icon">✓</div>
+                        <div class="quick-action-text">Meatless Mondays</div>
+                        <div class="quick-action-impact">-250 kg CO₂/year</div>
+                    </div>
+                    <div class="quick-action">
+                        <div class="quick-action-icon">✓</div>
+                        <div class="quick-action-text">Carpool 2x/week</div>
+                        <div class="quick-action-impact">-500 kg CO₂/year</div>
+                    </div>
+                    <div class="quick-action">
+                        <div class="quick-action-icon">✓</div>
+                        <div class="quick-action-text">Lower thermostat 2°F</div>
+                        <div class="quick-action-impact">-200 kg CO₂/year</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offset Section -->
+    <section class="offset-section">
+        <div class="container">
+            <div class="offset-content">
+                <h2>Can't Reduce Further? Offset Your Footprint</h2>
+                <p>Support verified carbon offset projects that remove CO₂ from the atmosphere through reforestation,
+                    renewable energy, and conservation initiatives.</p>
+                <div class="offset-options">
+                    <div class="offset-card">
+                        <h4>Reforestation</h4>
+                        <p>Plant trees that absorb CO₂ for decades</p>
+                        <div class="offset-price">₹1,245/ton CO₂</div>
+                    </div>
+                    <div class="offset-card">
+                        <h4>Renewable Energy</h4>
+                        <p>Fund solar & wind projects worldwide</p>
+                        <div class="offset-price">₹1,660/ton CO₂</div>
+                    </div>
+                    <div class="offset-card">
+                        <h4>Direct Air Capture</h4>
+                        <p>Technology that removes CO₂ from air</p>
+                        <div class="offset-price">₹8,300/ton CO₂</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <span class="logo-text">EcoFootprint</span>
+                    </div>
+                    <p>Empowering individuals to take climate action through awareness and education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#theory">Climate Science</a></li>
+                        <li><a href="#calculator">Calculator</a></li>
+                        <li><a href="#solutions">Reduction Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Take Action</h4>
+                    <ul>
+                        <li><a href="#offset">Carbon Offsets</a></li>
+                        <li><a href="#solutions">Lifestyle Changes</a></li>
+                        <li><a href="#share">Share & Inspire</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EcoFootprint. Built for a sustainable future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
