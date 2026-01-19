@@ -239,22 +239,55 @@ function calculateEnergy(inputs) {
 }
 
 function calculateFood(inputs) {
-    const baseFoodEmissions = EMISSION_FACTORS.DIET[inputs.diet];
-    const foodWasteMultiplier = EMISSION_FACTORS.FOOD_WASTE[inputs.foodWaste];
+    if (inputs.diet === 'none') return 0;
+    const baseFoodEmissions = EMISSION_FACTORS.DIET[inputs.diet] || 0;
+    const foodWasteMultiplier = inputs.foodWaste === 'none' ? 0 : (EMISSION_FACTORS.FOOD_WASTE[inputs.foodWaste] || 1);
     const localFoodReduction = 1 - (inputs.localFood / 100 * 0.15);
     return baseFoodEmissions * foodWasteMultiplier * localFoodReduction;
 }
 
 function calculateConsumption(inputs) {
     const baseConsumptionEmissions = (inputs.shopping * 12 / 8300) * EMISSION_FACTORS.SHOPPING_PER_8300;
-    const recyclingMultiplier = EMISSION_FACTORS.RECYCLING[inputs.recycling];
+    if (inputs.recycling === 'none') return baseConsumptionEmissions;
+    const recyclingMultiplier = EMISSION_FACTORS.RECYCLING[inputs.recycling] || 1;
     return baseConsumptionEmissions * recyclingMultiplier;
 }
 
 function calculateWater(inputs) {
-    const waterEmissions = (inputs.waterUsage * 12 / 1000) * EMISSION_FACTORS.WATER_PER_1000L;
-    const heatingMultiplier = EMISSION_FACTORS.WATER_HEATING[inputs.waterHeating];
-    return waterEmissions * heatingMultiplier;
+    // 1. Supply & Treatment Emissions
+    // Factor: ~0.3 kg CO2 per cubic meter (1000L) for supply/treatment
+    const waterSupplyEmissions = (inputs.waterUsage * 12 / 1000) * EMISSION_FACTORS.WATER_PER_1000L;
+
+    // 2. Heating Emissions
+    if (inputs.bathMethod === 'none' || inputs.waterHeating === 'none') return waterSupplyEmissions;
+
+    // Assume heating is needed for bathing if not using bucket (bucket usually mixed/less)
+    // Energy to heat water = Volume * TempDiff * SpecificHeat
+    // Let's assume 50% of total usage is hot water for shower users, 30% for others
+    let hotWaterFraction = 0.3;
+    if (inputs.bathMethod === 'shower' || inputs.bathMethod === 'long-shower') {
+        hotWaterFraction = 0.5;
+    }
+
+    const hotWaterVolumeLiters = inputs.waterUsage * 12 * hotWaterFraction;
+
+    // Energy needed approx: 1 kWh heats ~30 Liters by 25-30 degree C (simplified)
+    const kwhRequired = hotWaterVolumeLiters / 30;
+
+    let heatingFactor = 0;
+    if (inputs.waterHeating === 'electric') {
+        heatingFactor = EMISSION_FACTORS.ELECTRICITY_PER_KWH; // ~0.82
+    } else if (inputs.waterHeating === 'gas') {
+        // 1 Therm approx 29.3 kWh. Factor is 5.3 kg/Therm -> ~0.18 kg/kWh
+        // Gas heating efficiency is lower than electric resistance (usually), but simpler to use per kWh equivalent
+        heatingFactor = 0.2;
+    } else {
+        heatingFactor = 0; // Solar
+    }
+
+    const heatingEmissions = kwhRequired * heatingFactor;
+
+    return waterSupplyEmissions + heatingEmissions;
 }
 
 function calculateWaste(inputs) {
@@ -265,13 +298,15 @@ function calculateWaste(inputs) {
 }
 
 function calculateClothing(inputs) {
+    if (inputs.fashionType === 'none') return 0;
     const clothingEmissions = inputs.clothingPurchases * 12 *
-        EMISSION_FACTORS.CLOTHING_PER_ITEM[inputs.fashionType];
+        (EMISSION_FACTORS.CLOTHING_PER_ITEM[inputs.fashionType] || 0);
     return clothingEmissions;
 }
 
 function calculatePets(inputs) {
-    return EMISSION_FACTORS.PET_ANNUAL[inputs.petType];
+    if (inputs.petType === 'none') return 0;
+    return EMISSION_FACTORS.PET_ANNUAL[inputs.petType] || 0;
 }
 
 function calculateDigital(inputs) {
@@ -307,14 +342,16 @@ function displayResults(totalTons, perPersonTons, breakdown, householdSize) {
     document.getElementById('totalFootprint').textContent = totalTons.toFixed(2);
     document.getElementById('perPerson').textContent = perPersonTons.toFixed(2);
 
-    const vsTarget = ((perPersonTons - INDIAN_AVERAGE) / INDIAN_AVERAGE * 100);
+    const vsTarget = ((perPersonTons - SUSTAINABLE_TARGET) / SUSTAINABLE_TARGET * 100);
     const vsTargetElement = document.getElementById('vsTarget');
     if (vsTarget > 0) {
         vsTargetElement.textContent = `${vsTarget.toFixed(0)}%`;
-        vsTargetElement.parentElement.querySelector('.result-unit').textContent = 'above Indian Avg';
+        vsTargetElement.parentElement.querySelector('.result-unit').textContent = 'above Target';
+        vsTargetElement.style.color = 'var(--color-danger, #ef4444)'; // Red for above
     } else {
         vsTargetElement.textContent = `${Math.abs(vsTarget).toFixed(0)}%`;
-        vsTargetElement.parentElement.querySelector('.result-unit').textContent = 'below Indian Avg';
+        vsTargetElement.parentElement.querySelector('.result-unit').textContent = 'below Target';
+        vsTargetElement.style.color = 'var(--color-success, #10b981)'; // Green for below
     }
 
     const comparisonElement = document.getElementById('comparison');

@@ -75,6 +75,21 @@
                 bathMethod: 'long-shower',
                 waterHeating: 'electric'
             }
+        },
+        {
+            name: "5. Kitchen Sink (All Inputs)",
+            inputs: {
+                carMiles: 1000, carEfficiency: 10, motorbike: 1000, autoRickshaw: 500,
+                flights: 2, longFlights: 1, publicTransit: 1000,
+                electricity: 500, naturalGas: 50, renewableEnergy: 20,
+                diet: 'meat-heavy', localFood: 50, foodWaste: 'low',
+                shopping: 5000, recycling: 'most', householdSize: 2,
+                bathMethod: 'shower', waterHeating: 'electric',
+                plasticWaste: 5, eWaste: 2, wasteRecycling: 25,
+                clothingPurchases: 5, fashionType: 'fast',
+                petType: 'medium', petFood: 'premium',
+                streamingHours: 10, cloudStorage: 100, devices: 3
+            }
         }
     ];
 
