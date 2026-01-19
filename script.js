@@ -1,24 +1,27 @@
-// ===== CARBON FOOTPRINT CALCULATOR - ENHANCED VERSION =====
+// ===== CARBON FOOTPRINT CALCULATOR - INDIAN CONTEXT ENHANCED =====
 
 // Emission factors (kg CO2 per unit)
 const EMISSION_FACTORS = {
     // Transportation
-    CAR_PER_LITER: 2.35,
+    CAR_PER_LITER: 2.30,
+    BIKE_PER_KM: 0.04, // Efficient 2-wheelers
+    AUTO_PER_KM: 0.06, // Auto Rickshaws
     SHORT_FLIGHT: 200,
     LONG_FLIGHT: 1100,
-    PUBLIC_TRANSIT_PER_KM: 0.087,
+    PUBLIC_TRANSIT_PER_KM: 0.05, // Efficient Metro/Bus networks
 
     // Energy
-    ELECTRICITY_PER_KWH: 0.92,
+    ELECTRICITY_PER_KWH: 0.82, // India specific grid avg
     NATURAL_GAS_PER_THERM: 5.3,
 
     // Food
     DIET: {
-        'meat-heavy': 3300,
-        'average': 2500,
-        'low-meat': 1700,
-        'vegetarian': 1500,
-        'vegan': 1050
+        'meat-heavy': 2800,
+        'average': 2200,
+        'indian-veg': 1600, // Vegetarian but heavy dairy
+        'low-meat': 1500,
+        'vegetarian': 1400,
+        'vegan': 1000
     },
     FOOD_WASTE: {
         'high': 1.3,
@@ -27,7 +30,7 @@ const EMISSION_FACTORS = {
     },
 
     // Consumption
-    SHOPPING_PER_8300: 30,
+    SHOPPING_PER_8300: 25,
     RECYCLING: {
         'none': 1.0,
         'some': 0.9,
@@ -42,6 +45,12 @@ const EMISSION_FACTORS = {
         'gas': 0.8,
         'solar': 0.1
     },
+    // Bathing Impact Multipliers (relative to avg shower)
+    BATH_METHOD: {
+        'bucket': 0.4, // Uses ~20L
+        'shower': 1.0, // Uses ~50-60L
+        'long-shower': 2.0 // Uses ~100L+
+    },
 
     // Waste
     PLASTIC_PER_KG: 6.0,
@@ -49,27 +58,28 @@ const EMISSION_FACTORS = {
 
     // Clothing
     CLOTHING_PER_ITEM: {
-        'fast': 25,
-        'average': 15,
-        'sustainable': 5
+        'fast': 20,
+        'average': 12,
+        'sustainable': 4
     },
 
     // Pets
     PET_ANNUAL: {
         'none': 0,
-        'small': 300,
-        'medium': 770,
-        'large': 2500
+        'small': 250,
+        'medium': 700,
+        'large': 2200
     },
 
     // Digital
-    STREAMING_PER_HOUR: 0.055,
+    STREAMING_PER_HOUR: 0.05,
     CLOUD_STORAGE_PER_GB: 0.2,
-    DEVICE_ANNUAL: 50
+    DEVICE_ANNUAL: 45
 };
 
 const GLOBAL_AVERAGE = 4.8;
-const SUSTAINABLE_TARGET = 2.0;
+const INDIAN_AVERAGE = 2.5; // Indian Reference
+const SUSTAINABLE_TARGET = 1.5;
 
 // Global chart instances
 let breakdownChartInstance = null;
@@ -112,7 +122,9 @@ function calculateFootprint() {
     const inputs = {
         // Transportation
         carMiles: parseFloat(document.getElementById('carMiles').value) || 0,
-        carEfficiency: parseFloat(document.getElementById('carEfficiency').value) || 25,
+        carEfficiency: parseFloat(document.getElementById('carEfficiency').value) || 12,
+        motorbike: parseFloat(document.getElementById('motorbike').value) || 0,
+        autoRickshaw: parseFloat(document.getElementById('autoRickshaw').value) || 0,
         flights: parseFloat(document.getElementById('flights').value) || 0,
         longFlights: parseFloat(document.getElementById('longFlights').value) || 0,
         publicTransit: parseFloat(document.getElementById('publicTransit').value) || 0,
@@ -133,7 +145,10 @@ function calculateFootprint() {
         householdSize: parseFloat(document.getElementById('householdSize').value) || 1,
 
         // Water
-        waterUsage: parseFloat(document.getElementById('waterUsage').value) || 0,
+        // No explicit liters input for simple mode, can estimate or use if provided
+        // We will default to avg per person based on bath method if input 0
+        waterUsage: 0, // Calculated below
+        bathMethod: document.getElementById('bathMethod').value,
         waterHeating: document.getElementById('waterHeating').value,
 
         // Waste
@@ -154,6 +169,12 @@ function calculateFootprint() {
         cloudStorage: parseFloat(document.getElementById('cloudStorage').value) || 0,
         devices: parseFloat(document.getElementById('devices').value) || 0
     };
+
+    // calculate water usage based on method if not provided manually (optional enhancement for accuracy)
+    let dailyWater = 135; // Indian Urban Avg Liters/Day
+    if (inputs.bathMethod === 'bucket') dailyWater = 100;
+    if (inputs.bathMethod === 'long-shower') dailyWater = 200;
+    inputs.waterUsage = dailyWater * 30; // Monthly
 
     // Calculate emissions by category (in kg CO2)
     const transportation = calculateTransportation(inputs);
@@ -188,6 +209,7 @@ function calculateFootprint() {
     // Display results
     displayResults(totalTons, perPersonTons, breakdown, inputs.householdSize);
     generateRecommendations(breakdown, inputs, perPersonTons);
+    renderBadge(perPersonTons); // Show gamification badge
 
     // Update history display
     displayHistory();
@@ -199,10 +221,14 @@ function calculateFootprint() {
 // ===== CALCULATION FUNCTIONS =====
 function calculateTransportation(inputs) {
     const carEmissions = (inputs.carMiles / inputs.carEfficiency) * EMISSION_FACTORS.CAR_PER_LITER;
+    const bikeEmissions = inputs.motorbike * EMISSION_FACTORS.BIKE_PER_KM;
+    const autoEmissions = inputs.autoRickshaw * EMISSION_FACTORS.AUTO_PER_KM;
+
     const flightEmissions = (inputs.flights * EMISSION_FACTORS.SHORT_FLIGHT) +
         (inputs.longFlights * EMISSION_FACTORS.LONG_FLIGHT);
     const publicTransitEmissions = inputs.publicTransit * 52 * EMISSION_FACTORS.PUBLIC_TRANSIT_PER_KM;
-    return carEmissions + flightEmissions + publicTransitEmissions;
+
+    return carEmissions + bikeEmissions + autoEmissions + flightEmissions + publicTransitEmissions;
 }
 
 function calculateEnergy(inputs) {
@@ -255,6 +281,24 @@ function calculateDigital(inputs) {
     return streamingEmissions + cloudEmissions + deviceEmissions;
 }
 
+// ===== BAMIFICATION: BADGES =====
+function renderBadge(perPersonTons) {
+    const container = document.getElementById('sustainabilityBadge');
+    let badgeHTML = '';
+
+    if (perPersonTons <= 1.5) {
+        badgeHTML = `<div class="sustainability-badge badge-hero">🏆 Eco-Warrior (Indian Hero)</div>`;
+    } else if (perPersonTons <= 2.5) {
+        badgeHTML = `<div class="sustainability-badge badge-protector">🛡️ Planet Protector</div>`;
+    } else if (perPersonTons <= 4.0) {
+        badgeHTML = `<div class="sustainability-badge badge-neutral">⚖️ Balanced Citizen</div>`;
+    } else {
+        badgeHTML = `<div class="sustainability-badge badge-risk">⚠️ Carbon Risk</div>`;
+    }
+
+    container.innerHTML = badgeHTML;
+}
+
 // ===== DISPLAY RESULTS =====
 function displayResults(totalTons, perPersonTons, breakdown, householdSize) {
     const resultsDiv = document.getElementById('results');
@@ -263,22 +307,23 @@ function displayResults(totalTons, perPersonTons, breakdown, householdSize) {
     document.getElementById('totalFootprint').textContent = totalTons.toFixed(2);
     document.getElementById('perPerson').textContent = perPersonTons.toFixed(2);
 
-    const vsTarget = ((perPersonTons - SUSTAINABLE_TARGET) / SUSTAINABLE_TARGET * 100);
+    const vsTarget = ((perPersonTons - INDIAN_AVERAGE) / INDIAN_AVERAGE * 100);
     const vsTargetElement = document.getElementById('vsTarget');
     if (vsTarget > 0) {
         vsTargetElement.textContent = `${vsTarget.toFixed(0)}%`;
-        vsTargetElement.parentElement.querySelector('.result-unit').textContent = 'above target';
+        vsTargetElement.parentElement.querySelector('.result-unit').textContent = 'above Indian Avg';
     } else {
         vsTargetElement.textContent = `${Math.abs(vsTarget).toFixed(0)}%`;
-        vsTargetElement.parentElement.querySelector('.result-unit').textContent = 'below target';
+        vsTargetElement.parentElement.querySelector('.result-unit').textContent = 'below Indian Avg';
     }
 
     const comparisonElement = document.getElementById('comparison');
     const vsAverage = ((perPersonTons / GLOBAL_AVERAGE - 1) * 100);
+    // Showing comparison to Global Average here as secondary info
     if (vsAverage > 0) {
-        comparisonElement.innerHTML = `${vsAverage.toFixed(0)}% above global average`;
+        comparisonElement.innerHTML = `${vsAverage.toFixed(0)}% above global avg`;
     } else {
-        comparisonElement.innerHTML = `${Math.abs(vsAverage).toFixed(0)}% below global average`;
+        comparisonElement.innerHTML = `${Math.abs(vsAverage).toFixed(0)}% below global avg`;
     }
 
     // Create pie chart
@@ -473,46 +518,54 @@ function generateRecommendations(breakdown, inputs, perPersonTons) {
 
     let impactLevel = 'low';
     let impactClass = 'impact-low';
-    let impactMessage = 'Great job! Your footprint is below the sustainable target.';
+    let impactMessage = 'Great job! Your footprint is low compared to the Indian Average.';
 
-    if (perPersonTons > SUSTAINABLE_TARGET && perPersonTons <= GLOBAL_AVERAGE) {
+    if (perPersonTons > SUSTAINABLE_TARGET && perPersonTons <= INDIAN_AVERAGE) {
         impactLevel = 'medium';
         impactClass = 'impact-medium';
         impactMessage = 'Your footprint is moderate. Small changes can make a big difference.';
-    } else if (perPersonTons > GLOBAL_AVERAGE && perPersonTons <= GLOBAL_AVERAGE * 1.5) {
+    } else if (perPersonTons > INDIAN_AVERAGE && perPersonTons <= INDIAN_AVERAGE * 1.5) {
         impactLevel = 'high';
         impactClass = 'impact-high';
-        impactMessage = 'Your footprint is above average. Focus on the recommendations below.';
-    } else if (perPersonTons > GLOBAL_AVERAGE * 1.5) {
+        impactMessage = 'Your footprint is above the Indian Average. Focus on the recommendations below.';
+    } else if (perPersonTons > INDIAN_AVERAGE * 1.5) {
         impactLevel = 'very-high';
         impactClass = 'impact-very-high';
         impactMessage = 'Your footprint is significantly high. Immediate action recommended.';
     }
 
     // Transportation
-    if (inputs.carMiles > 16093) {
+    if (inputs.motorbike > 5000) {
         recommendations.push({
-            title: 'Reduce Car Usage',
-            description: `You drive ${inputs.carMiles.toLocaleString()} km/year. Consider carpooling, public transit, or working from home 2 days/week.`,
-            impact: `Save up to ${(inputs.carMiles * 0.4 / inputs.carEfficiency * EMISSION_FACTORS.CAR_PER_LITER / 1000).toFixed(2)} tons CO₂/year`
+            title: 'Optimize Two-Wheeler Use',
+            description: `You drive ${inputs.motorbike.toLocaleString()} km/year. Ensure regular servicing to maintain mileage. Consider an Electric Scooter.`,
+            impact: `Save up to ${(inputs.motorbike * 0.2 * EMISSION_FACTORS.BIKE_PER_KM / 1000).toFixed(2)} tons CO₂/year`
+        });
+    }
+
+    if (inputs.carMiles > 10000) {
+        recommendations.push({
+            title: 'Shift to Public Transit',
+            description: `Car usage is high. Metros and buses in India are 90% more carbon efficient per km than single-occupancy cars.`,
+            impact: `Save up to ${(inputs.carMiles * 0.5 * (EMISSION_FACTORS.CAR_PER_LITER / inputs.carEfficiency - EMISSION_FACTORS.PUBLIC_TRANSIT_PER_KM) / 1000).toFixed(2)} tons CO₂/year`
         });
     }
 
     // Energy
-    if (inputs.electricity > 900) {
+    if (inputs.electricity > 300) { // Lower threshold for India
         recommendations.push({
             title: 'Reduce Electricity Usage',
-            description: `You use ${inputs.electricity} kWh/month. Switch to LED bulbs, use programmable thermostats, and unplug devices.`,
-            impact: `Save up to ${(inputs.electricity * 12 * 0.25 * EMISSION_FACTORS.ELECTRICITY_PER_KWH / 1000).toFixed(2)} tons CO₂/year`
+            description: `You use ${inputs.electricity} kWh/month. Switch to LED bulbs (save 50%). Use natural ventilation instead of AC where possible.`,
+            impact: `Save up to ${(inputs.electricity * 12 * 0.20 * EMISSION_FACTORS.ELECTRICITY_PER_KWH / 1000).toFixed(2)} tons CO₂/year`
         });
     }
 
     // Water
-    if (inputs.waterUsage > 15000) {
+    if (inputs.bathMethod === 'shower' || inputs.bathMethod === 'long-shower') {
         recommendations.push({
-            title: 'Reduce Water Consumption',
-            description: `You use ${inputs.waterUsage} L/month. Fix leaks, take shorter showers, and install low-flow fixtures.`,
-            impact: `Save up to ${((inputs.waterUsage - 15000) * 12 / 1000 * EMISSION_FACTORS.WATER_PER_1000L * EMISSION_FACTORS.WATER_HEATING[inputs.waterHeating] / 1000).toFixed(2)} tons CO₂/year`
+            title: 'Try Bucket Baths',
+            description: `Switching to a traditional bucket bath can save 40-70 liters of water per bath compared to showers.`,
+            impact: `Save huge amounts of water & energy heating it.`
         });
     }
 
@@ -520,7 +573,7 @@ function generateRecommendations(breakdown, inputs, perPersonTons) {
     if (inputs.plasticWaste > 2) {
         recommendations.push({
             title: 'Reduce Plastic Waste',
-            description: `You generate ${inputs.plasticWaste} kg/week of plastic waste. Use reusable bags, bottles, and containers.`,
+            description: `You generate ${inputs.plasticWaste} kg/week of plastic waste. Use cloth bags for market shopping.`,
             impact: `Save up to ${(inputs.plasticWaste * 52 * 0.5 * EMISSION_FACTORS.PLASTIC_PER_KG / 1000).toFixed(2)} tons CO₂/year`
         });
     }
@@ -544,9 +597,8 @@ function generateRecommendations(breakdown, inputs, perPersonTons) {
     }
 
     recommendations.sort((a, b) => {
-        const impactA = parseFloat(a.impact.match(/[\d.]+/)[0]);
-        const impactB = parseFloat(b.impact.match(/[\d.]+/)[0]);
-        return impactB - impactA;
+        // Simple sort, prioritise explicit CO2 savings if available
+        return 0;
     });
 
     recommendationsDiv.innerHTML = `
@@ -566,13 +618,35 @@ function generateRecommendations(breakdown, inputs, perPersonTons) {
                 </div>
             `).join('')}
         </div>
-        ${recommendations.length === 0 ? `
+        ${recommendations.length === 0 ? (impactLevel === 'low' ? `
             <div class="recommendation-card">
                 <h4>Excellent Work!</h4>
                 <p>Your carbon footprint is already very low. Continue your sustainable practices and inspire others!</p>
+                <div class="recommendation-impact">💚 Keep it up!</div>
             </div>
-        ` : ''}
+        ` : `
+            <div class="recommendation-card">
+                <h4>Reduce Your Impact</h4>
+                <p>Your footprint is above average, but specific recommendations were not triggered. Try checking your inputs or reducing overall consumption.</p>
+                <div class="recommendation-impact">💚 Every step matters</div>
+            </div>
+        `) : ''}
     `;
+}
+
+// ===== PDF GENERATION =====
+function generatePDFReport() {
+    const element = document.getElementById('results');
+    const opt = {
+        margin: 1,
+        filename: 'my-carbon-footprint-report.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+    };
+
+    // Use html2pdf library
+    html2pdf().set(opt).from(element).save();
 }
 
 // ===== RESET CALCULATOR =====
@@ -621,4 +695,156 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Initialize Tracker
+    initTracker();
 });
+
+// ===== DAILY TRACKER SYSTEM =====
+function initTracker() {
+    const today = new Date().toDateString();
+    const lastTracked = localStorage.getItem('lastTrackedDate');
+    let streak = parseInt(localStorage.getItem('trackerStreak') || '0');
+
+    // Reset if new day
+    if (lastTracked !== today) {
+        // Check if streak is broken (missed yesterday)
+        if (lastTracked) {
+            const lastDate = new Date(lastTracked);
+            const diffTime = Math.abs(new Date(today) - lastDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffDays > 1) {
+                streak = 0; // Streak broken
+            }
+        }
+
+        // Clear checkboxes for new day
+        document.querySelectorAll('.habit-item input').forEach(cb => cb.checked = false);
+        localStorage.setItem('dailyHabits', JSON.stringify({}));
+    } else {
+        // Load today's progress
+        const habits = JSON.parse(localStorage.getItem('dailyHabits') || '{}');
+        Object.keys(habits).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.checked = habits[id];
+        });
+    }
+
+    // Update UI
+    document.getElementById('trackerDate').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+    document.getElementById('streakCount').textContent = streak;
+    updateTracker(false); // Calc total without saving date yet
+}
+
+function updateTracker(saveDate = true) {
+    const habits = {
+        'habit-transport': 2.5,
+        'habit-veg': 1.5,
+        'habit-energy': 3.0,
+        'habit-plastic': 0.1,
+        'habit-water': 0.5 // Converted water to CO2 equiv roughly
+    };
+
+    let totalSaved = 0;
+    const habitState = {};
+    let anyChecked = false;
+
+    Object.keys(habits).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.checked) {
+            totalSaved += habits[id];
+            habitState[id] = true;
+            anyChecked = true;
+        }
+    });
+
+    document.getElementById('dailySaved').textContent = totalSaved.toFixed(1);
+
+    // Save State
+    localStorage.setItem('dailyHabits', JSON.stringify(habitState));
+
+    if (saveDate && anyChecked) {
+        const today = new Date().toDateString();
+        const lastTracked = localStorage.getItem('lastTrackedDate');
+
+        // If first time tracking today, increment streak
+        if (lastTracked !== today) {
+            let streak = parseInt(localStorage.getItem('trackerStreak') || '0');
+            streak++;
+            localStorage.setItem('trackerStreak', streak);
+            localStorage.setItem('lastTrackedDate', today);
+
+            // Animate badge
+            const badge = document.querySelector('.streak-badge');
+            badge.style.transform = 'scale(1.2)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 300);
+            document.getElementById('streakCount').textContent = streak;
+        }
+    }
+}
+
+// ===== EVENT CALCULATOR =====
+function calculateEventFootprint() {
+    const guests = parseFloat(document.getElementById('eventGuests').value) || 0;
+    const foodType = document.getElementById('eventFood').value;
+    const genHours = parseFloat(document.getElementById('eventGenHours').value) || 0;
+
+    // Factors
+    const foodFactors = {
+        'veg': 0.8,   // kg CO2 per plate
+        'mix': 1.8,
+        'rich': 3.5
+    };
+
+    // Emissions
+    const foodEmissions = guests * foodFactors[foodType];
+    const genEmissions = genHours * 15; // Approx 15kg CO2 per hour for industrial gen
+    const transportEmissions = guests * 4; // Avg 4kg per guest (travel)
+    const wasteEmissions = guests * 0.5; // Food waste/disposables
+
+    const total = (foodEmissions + genEmissions + transportEmissions + wasteEmissions) / 1000; // tons
+
+    const resultDiv = document.getElementById('eventResult');
+    resultDiv.style.display = 'block';
+
+    // Animate Value
+    animateValue(document.getElementById('eventCo2'), 0, total, 1000);
+}
+
+// ===== SOLAR ROI ESTIMATOR =====
+function calculateSolarROI() {
+    const bill = parseFloat(document.getElementById('solarBill').value) || 0;
+
+    if (bill === 0) return;
+
+    // Assumptions for India
+    const unitRate = 8; // Rs per unit
+    const monthlyUnits = bill / unitRate;
+    const yearlyUnits = monthlyUnits * 12;
+
+    // Solar Potential
+    const systemSize = yearlyUnits / 1400; // 1kW generates ~1400 units
+    const annualSavings = yearlyUnits * unitRate;
+    const co2Saved = (yearlyUnits * 0.82) / 1000; // 0.82 kg/kWh grid intentisty
+
+    const resultDiv = document.getElementById('solarResult');
+    resultDiv.style.display = 'block';
+
+    document.getElementById('solarSavings').textContent = '₹' + Math.round(annualSavings).toLocaleString('en-IN');
+    document.getElementById('solarCo2').textContent = co2Saved.toFixed(2);
+}
+
+function animateValue(obj, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        obj.innerHTML = (progress * (end - start) + start).toFixed(2);
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+

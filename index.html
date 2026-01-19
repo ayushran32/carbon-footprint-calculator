@@ -14,6 +14,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 
 <body>
@@ -34,8 +35,10 @@
                 </div>
                 <ul class="nav-links">
                     <li><a href="#home" class="nav-link active">Home</a></li>
-                    <li><a href="#calculator" class="nav-link">Calculator</a></li>
                     <li><a href="#theory" class="nav-link">Learn</a></li>
+                    <li><a href="#tracker" class="nav-link">Tracker</a></li>
+                    <li><a href="#tools" class="nav-link">Tools</a></li>
+                    <li><a href="#calculator" class="nav-link">Calculator</a></li>
                     <li><a href="#solutions" class="nav-link">Solutions</a></li>
                 </ul>
                 <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
@@ -171,6 +174,152 @@
         </div>
     </section>
 
+    <!-- Green Day Tracker Section -->
+    <section id="tracker" class="tracker-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">My Green Day Tracker</h2>
+                <p class="section-subtitle">Build sustainable habits one day at a time</p>
+                <div class="streak-badge">
+                    🔥 <span id="streakCount">0</span> Day Streak
+                </div>
+            </div>
+
+            <div class="tracker-container">
+                <div class="tracker-date">
+                    <span id="trackerDate">Today</span>
+                </div>
+                <div class="habit-list">
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-transport" onchange="updateTracker()">
+                        <label for="habit-transport">
+                            <span class="habit-icon">🚌</span>
+                            <div class="habit-details">
+                                <span class="habit-name">Used Public Transit / Carpooled</span>
+                                <span class="habit-impact">Saves ~2.5 kg CO₂</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-veg" onchange="updateTracker()">
+                        <label for="habit-veg">
+                            <span class="habit-icon">🥗</span>
+                            <div class="habit-details">
+                                <span class="habit-name">Ate Vegetarian Meals</span>
+                                <span class="habit-impact">Saves ~1.5 kg CO₂</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-energy" onchange="updateTracker()">
+                        <label for="habit-energy">
+                            <span class="habit-icon">💡</span>
+                            <div class="habit-details">
+                                <span class="habit-name">Used Natural Light / No AC</span>
+                                <span class="habit-impact">Saves ~3.0 kg CO₂</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-plastic" onchange="updateTracker()">
+                        <label for="habit-plastic">
+                            <span class="habit-icon">🛍️</span>
+                            <div class="habit-details">
+                                <span class="habit-name">Refused Single-Use Plastic</span>
+                                <span class="habit-impact">Saves ~0.1 kg CO₂</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-water" onchange="updateTracker()">
+                        <label for="habit-water">
+                            <span class="habit-icon">🪣</span>
+                            <div class="habit-details">
+                                <span class="habit-name">Took a Bucket Bath</span>
+                                <span class="habit-impact">Saves ~50L Water</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="daily-impact-total">
+                    Today's Impact: <span id="dailySaved">0</span> kg CO₂ Saved
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Tools Section (Event Calc & Solar) -->
+    <section id="tools" class="tools-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Eco Tools</h2>
+                <p class="section-subtitle">Specialized calculators for impactful decisions</p>
+            </div>
+
+            <div class="tools-grid">
+                <!-- Indian Event/Wedding Calculator -->
+                <div class="tool-card event-calculator">
+                    <div class="tool-header">
+                        <div class="tool-icon">🎉</div>
+                        <h3>Indian Event Footprint</h3>
+                    </div>
+                    <p class="tool-desc">Calculate the impact of weddings, parties, or large gatherings.</p>
+
+                    <div class="tool-form">
+                        <div class="form-group">
+                            <label>Number of Guests</label>
+                            <input type="number" id="eventGuests" placeholder="e.g., 500">
+                        </div>
+                        <div class="form-group">
+                            <label>Food Type</label>
+                            <select id="eventFood">
+                                <option value="veg">Vegetarian</option>
+                                <option value="mix">Mix (Veg + Non-Veg)</option>
+                                <option value="rich">Rich Non-Veg Feast</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Diesel Generator (Hours)</label>
+                            <input type="number" id="eventGenHours" placeholder="e.g., 6">
+                        </div>
+                        <button class="btn btn-primary" onclick="calculateEventFootprint()">Calculate Event CO₂</button>
+                    </div>
+
+                    <div id="eventResult" class="tool-result" style="display:none;">
+                        <span class="result-number" id="eventCo2">0</span> tons CO₂
+                        <p class="result-note">That's huge! Consider e-invites & zero food waste.</p>
+                    </div>
+                </div>
+
+                <!-- Solar Savings Estimator -->
+                <div class="tool-card solar-estimator">
+                    <div class="tool-header">
+                        <div class="tool-icon">☀️</div>
+                        <h3>Solar ROI Estimator</h3>
+                    </div>
+                    <p class="tool-desc">Estimate savings by switching to solar energy.</p>
+
+                    <div class="tool-form">
+                        <div class="form-group">
+                            <label>Avg. Monthly Bill (₹)</label>
+                            <input type="number" id="solarBill" placeholder="e.g., 3000">
+                        </div>
+                        <div class="form-group">
+                            <label>Roof Area Available (sq ft)</label>
+                            <input type="number" id="solarRoof" placeholder="e.g., 200">
+                        </div>
+                        <button class="btn btn-primary" onclick="calculateSolarROI()">Estimate Savings</button>
+                    </div>
+
+                    <div id="solarResult" class="tool-result" style="display:none;">
+                        <div>Annual Savings: <span class="result-number match-success" id="solarSavings">₹0</span></div>
+                        <div>CO₂ Avoided: <span id="solarCo2">0</span> tons/year</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Calculator Section -->
     <section id="calculator" class="calculator-section">
         <div class="container">
@@ -195,319 +344,340 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="carEfficiency">Car Fuel Efficiency (km/L)</label>
-                            <input type="number" id="carEfficiency" placeholder="e.g., 10.6" value="10.6">
+                            <label for="carEfficiency">Car Efficiency (km/L)</label>
+                            <input type="number" id="carEfficiency" placeholder="e.g., 12" value="12">
                             <span class="input-hint">Average: 10.6 km/L</span>
                         </div>
-
-                        <div class="form-group">
-                            <label for="flights">Short Flights per Year (< 4 hours)</label>
-                                    <input type="number" id="flights" placeholder="e.g., 4" value="0">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="longFlights">Long Flights per Year (> 4 hours)</label>
-                            <input type="number" id="longFlights" placeholder="e.g., 2" value="0">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="publicTransit">Public Transit Kilometers per Week</label>
-                            <input type="number" id="publicTransit" placeholder="e.g., 80" value="0">
-                            <span class="input-hint">Bus, train, subway combined</span>
-                        </div>
                     </div>
 
-                    <!-- Energy -->
-                    <div class="form-section">
-                        <div class="form-section-header">
-                            <div class="form-section-icon">⚡</div>
-                            <h3>Home Energy</h3>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="electricity">Monthly Electricity (kWh)</label>
-                            <input type="number" id="electricity" placeholder="e.g., 900" value="0">
-                            <span class="input-hint">Check your utility bill. Average: 900 kWh/month</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="naturalGas">Monthly Natural Gas (therms)</label>
-                            <input type="number" id="naturalGas" placeholder="e.g., 40" value="0">
-                            <span class="input-hint">Average: 40 therms/month</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="renewableEnergy">Renewable Energy %</label>
-                            <input type="number" id="renewableEnergy" placeholder="e.g., 0" value="0" min="0" max="100">
-                            <span class="input-hint">Solar, wind, or green energy plan</span>
-                        </div>
+                    <div class="form-group">
+                        <label for="motorbike">Two-Wheeler/Scooter (km/year)</label>
+                        <input type="number" id="motorbike" placeholder="e.g., 5000" value="0">
+                        <span class="input-hint">Motorbike or Scooter</span>
                     </div>
 
-                    <!-- Food -->
-                    <div class="form-section">
-                        <div class="form-section-header">
-                            <div class="form-section-icon">🍽️</div>
-                            <h3>Diet & Food</h3>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="diet">Diet Type</label>
-                            <select id="diet">
-                                <option value="meat-heavy">Meat Heavy (daily red meat)</option>
-                                <option value="average" selected>Average (meat few times/week)</option>
-                                <option value="low-meat">Low Meat (mostly poultry/fish)</option>
-                                <option value="vegetarian">Vegetarian</option>
-                                <option value="vegan">Vegan</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="localFood">Local/Organic Food %</label>
-                            <input type="number" id="localFood" placeholder="e.g., 20" value="0" min="0" max="100">
-                            <span class="input-hint">Farmers markets, local produce</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="foodWaste">Food Waste Level</label>
-                            <select id="foodWaste">
-                                <option value="high">High (often throw away food)</option>
-                                <option value="average" selected>Average</option>
-                                <option value="low">Low (minimal waste)</option>
-                            </select>
-                        </div>
+                    <div class="form-group">
+                        <label for="autoRickshaw">Auto Rickshaw (km/year)</label>
+                        <input type="number" id="autoRickshaw" placeholder="e.g., 1000" value="0">
                     </div>
 
-                    <!-- Consumption -->
-                    <div class="form-section">
-                        <div class="form-section-header">
-                            <div class="form-section-icon">🛍️</div>
-                            <h3>Consumption & Lifestyle</h3>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="shopping">Monthly Shopping Spending (₹)</label>
-                            <input type="number" id="shopping" placeholder="e.g., 41500" value="0">
-                            <span class="input-hint">Clothes, electronics, household items</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="recycling">Recycling Habits</label>
-                            <select id="recycling">
-                                <option value="none">Rarely recycle</option>
-                                <option value="some">Sometimes recycle</option>
-                                <option value="most" selected>Recycle most items</option>
-                                <option value="all">Recycle & compost everything</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="householdSize">Household Size</label>
-                            <input type="number" id="householdSize" placeholder="e.g., 3" value="1" min="1">
-                            <span class="input-hint">Number of people in your home</span>
-                        </div>
+                    <div class="form-group">
+                        <label for="flights">Short Flights per Year (< 4 hours)</label>
+                                <input type="number" id="flights" placeholder="e.g., 4" value="0">
                     </div>
 
-                    <!-- Water Usage -->
-                    <div class="form-section">
-                        <div class="form-section-header">
-                            <div class="form-section-icon">💧</div>
-                            <h3>Water Usage</h3>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="waterUsage">Monthly Water Consumption (liters)</label>
-                            <input type="number" id="waterUsage" placeholder="e.g., 15000" value="0">
-                            <span class="input-hint">Average household: 15,000 L/month</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="waterHeating">Water Heating Method</label>
-                            <select id="waterHeating">
-                                <option value="electric">Electric</option>
-                                <option value="gas" selected>Natural Gas</option>
-                                <option value="solar">Solar</option>
-                            </select>
-                        </div>
+                    <div class="form-group">
+                        <label for="longFlights">Long Flights per Year (> 4 hours)</label>
+                        <input type="number" id="longFlights" placeholder="e.g., 2" value="0">
                     </div>
 
-                    <!-- Waste Generation -->
-                    <div class="form-section">
-                        <div class="form-section-header">
-                            <div class="form-section-icon">🗑️</div>
-                            <h3>Waste Generation</h3>
-                        </div>
+                    <div class="form-group">
+                        <label for="publicTransit">Public Transit Kilometers per Week</label>
+                        <input type="number" id="publicTransit" placeholder="e.g., 80" value="0">
+                        <span class="input-hint">Bus, train, subway combined</span>
+                    </div>
+                </div>
 
-                        <div class="form-group">
-                            <label for="plasticWaste">Weekly Plastic Waste (kg)</label>
-                            <input type="number" id="plasticWaste" placeholder="e.g., 2" value="0">
-                            <span class="input-hint">Packaging, bottles, bags</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="eWaste">Annual E-Waste (devices)</label>
-                            <input type="number" id="eWaste" placeholder="e.g., 2" value="0">
-                            <span class="input-hint">Old phones, laptops, electronics</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="wasteRecycling">Waste Recycling Rate</label>
-                            <select id="wasteRecycling">
-                                <option value="0">0% - No recycling</option>
-                                <option value="25">25% - Minimal recycling</option>
-                                <option value="50" selected>50% - Moderate recycling</option>
-                                <option value="75">75% - Good recycling</option>
-                                <option value="90">90% - Excellent recycling</option>
-                            </select>
-                        </div>
+                <!-- Energy -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="form-section-icon">⚡</div>
+                        <h3>Home Energy</h3>
                     </div>
 
-                    <!-- Clothing & Fashion -->
-                    <div class="form-section">
-                        <div class="form-section-header">
-                            <div class="form-section-icon">👕</div>
-                            <h3>Clothing & Fashion</h3>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="clothingPurchases">Monthly Clothing Purchases (items)</label>
-                            <input type="number" id="clothingPurchases" placeholder="e.g., 2" value="0">
-                            <span class="input-hint">New clothes, shoes, accessories</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="fashionType">Fashion Type</label>
-                            <select id="fashionType">
-                                <option value="fast">Fast Fashion (cheap, frequent)</option>
-                                <option value="average" selected>Average</option>
-                                <option value="sustainable">Sustainable/Secondhand</option>
-                            </select>
-                        </div>
+                    <div class="form-group">
+                        <label for="electricity">Monthly Electricity (kWh)</label>
+                        <input type="number" id="electricity" placeholder="e.g., 900" value="0">
+                        <span class="input-hint">Check your utility bill. Average: 900 kWh/month</span>
                     </div>
 
-                    <!-- Pet Footprint -->
-                    <div class="form-section">
-                        <div class="form-section-header">
-                            <div class="form-section-icon">🐾</div>
-                            <h3>Pet Footprint</h3>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="petType">Pet Type</label>
-                            <select id="petType">
-                                <option value="none" selected>No pets</option>
-                                <option value="small">Small (cat, small dog)</option>
-                                <option value="medium">Medium (medium dog)</option>
-                                <option value="large">Large (large dog)</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="petFood">Pet Food Type</label>
-                            <select id="petFood">
-                                <option value="conventional" selected>Conventional</option>
-                                <option value="premium">Premium/Organic</option>
-                                <option value="raw">Raw/Homemade</option>
-                            </select>
-                        </div>
+                    <div class="form-group">
+                        <label for="naturalGas">Monthly Natural Gas (therms)</label>
+                        <input type="number" id="naturalGas" placeholder="e.g., 40" value="0">
+                        <span class="input-hint">Average: 40 therms/month</span>
                     </div>
 
-                    <!-- Digital Consumption -->
-                    <div class="form-section">
-                        <div class="form-section-header">
-                            <div class="form-section-icon">📱</div>
-                            <h3>Digital Consumption</h3>
-                        </div>
+                    <div class="form-group">
+                        <label for="renewableEnergy">Renewable Energy %</label>
+                        <input type="number" id="renewableEnergy" placeholder="e.g., 0" value="0" min="0" max="100">
+                        <span class="input-hint">Solar, wind, or green energy plan</span>
+                    </div>
+                </div>
 
-                        <div class="form-group">
-                            <label for="streamingHours">Daily Streaming Hours (video)</label>
-                            <input type="number" id="streamingHours" placeholder="e.g., 3" value="0">
-                            <span class="input-hint">Netflix, YouTube, etc.</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="cloudStorage">Cloud Storage (GB)</label>
-                            <input type="number" id="cloudStorage" placeholder="e.g., 100" value="0">
-                            <span class="input-hint">Google Drive, iCloud, Dropbox</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="devices">Number of Digital Devices</label>
-                            <input type="number" id="devices" placeholder="e.g., 5" value="0">
-                            <span class="input-hint">Phones, laptops, tablets, smart home</span>
-                        </div>
+                <!-- Food -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="form-section-icon">🍽️</div>
+                        <h3>Diet & Food</h3>
                     </div>
 
-                    <button class="btn btn-primary btn-large btn-calculate" onclick="calculateFootprint()">
-                        Calculate My Footprint
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                        </svg>
-                    </button>
+                    <div class="form-group">
+                        <label for="diet">Diet Type</label>
+                        <select id="diet">
+                            <option value="meat-heavy">Meat Heavy (daily red meat)</option>
+                            <option value="average" selected>Average (meat few times/week)</option>
+                            <option value="indian-veg">Indian Vegetarian (Veg + Dairy)</option>
+                            <option value="low-meat">Low Meat (mostly poultry/fish)</option>
+                            <option value="vegetarian">Vegetarian (Lacto-Ovo)</option>
+                            <option value="vegan">Vegan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="localFood">Local/Organic Food %</label>
+                        <input type="number" id="localFood" placeholder="e.g., 20" value="0" min="0" max="100">
+                        <span class="input-hint">Farmers markets, local produce</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foodWaste">Food Waste Level</label>
+                        <select id="foodWaste">
+                            <option value="high">High (often throw away food)</option>
+                            <option value="average" selected>Average</option>
+                            <option value="low">Low (minimal waste)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Consumption -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="form-section-icon">🛍️</div>
+                        <h3>Consumption & Lifestyle</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shopping">Monthly Shopping Spending (₹)</label>
+                        <input type="number" id="shopping" placeholder="e.g., 41500" value="0">
+                        <span class="input-hint">Clothes, electronics, household items</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recycling">Recycling Habits</label>
+                        <select id="recycling">
+                            <option value="none">Rarely recycle</option>
+                            <option value="some">Sometimes recycle</option>
+                            <option value="most" selected>Recycle most items</option>
+                            <option value="all">Recycle & compost everything</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="householdSize">Household Size</label>
+                        <input type="number" id="householdSize" placeholder="e.g., 3" value="1" min="1">
+                        <span class="input-hint">Number of people in your home</span>
+                    </div>
+                </div>
+
+                <!-- Water Usage -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="form-section-icon">💧</div>
+                        <h3>Water Usage</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="input-hint">Average household: 15,000 L/month</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bathMethod">Bathing Method</label>
+                        <select id="bathMethod">
+                            <option value="bucket" selected>Bucket Bath (Traditional)</option>
+                            <option value="shower">Shower (5-10 mins)</option>
+                            <option value="long-shower">Long Shower (>10 mins)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waterHeating">Water Heating Method</label>
+                        <select id="waterHeating">
+                            <option value="electric">Electric</option>
+                            <option value="gas" selected>Natural Gas</option>
+                            <option value="solar">Solar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Waste Generation -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="form-section-icon">🗑️</div>
+                        <h3>Waste Generation</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="plasticWaste">Weekly Plastic Waste (kg)</label>
+                        <input type="number" id="plasticWaste" placeholder="e.g., 2" value="0">
+                        <span class="input-hint">Packaging, bottles, bags</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eWaste">Annual E-Waste (devices)</label>
+                        <input type="number" id="eWaste" placeholder="e.g., 2" value="0">
+                        <span class="input-hint">Old phones, laptops, electronics</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wasteRecycling">Waste Recycling Rate</label>
+                        <select id="wasteRecycling">
+                            <option value="0">0% - No recycling</option>
+                            <option value="25">25% - Minimal recycling</option>
+                            <option value="50" selected>50% - Moderate recycling</option>
+                            <option value="75">75% - Good recycling</option>
+                            <option value="90">90% - Excellent recycling</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Clothing & Fashion -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="form-section-icon">👕</div>
+                        <h3>Clothing & Fashion</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clothingPurchases">Monthly Clothing Purchases (items)</label>
+                        <input type="number" id="clothingPurchases" placeholder="e.g., 2" value="0">
+                        <span class="input-hint">New clothes, shoes, accessories</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fashionType">Fashion Type</label>
+                        <select id="fashionType">
+                            <option value="fast">Fast Fashion (cheap, frequent)</option>
+                            <option value="average" selected>Average</option>
+                            <option value="sustainable">Sustainable/Secondhand</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pet Footprint -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="form-section-icon">🐾</div>
+                        <h3>Pet Footprint</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="petType">Pet Type</label>
+                        <select id="petType">
+                            <option value="none" selected>No pets</option>
+                            <option value="small">Small (cat, small dog)</option>
+                            <option value="medium">Medium (medium dog)</option>
+                            <option value="large">Large (large dog)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="petFood">Pet Food Type</label>
+                        <select id="petFood">
+                            <option value="conventional" selected>Conventional</option>
+                            <option value="premium">Premium/Organic</option>
+                            <option value="raw">Raw/Homemade</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Digital Consumption -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="form-section-icon">📱</div>
+                        <h3>Digital Consumption</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="streamingHours">Daily Streaming Hours (video)</label>
+                        <input type="number" id="streamingHours" placeholder="e.g., 3" value="0">
+                        <span class="input-hint">Netflix, YouTube, etc.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cloudStorage">Cloud Storage (GB)</label>
+                        <input type="number" id="cloudStorage" placeholder="e.g., 100" value="0">
+                        <span class="input-hint">Google Drive, iCloud, Dropbox</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="devices">Number of Digital Devices</label>
+                        <input type="number" id="devices" placeholder="e.g., 5" value="0">
+                        <span class="input-hint">Phones, laptops, tablets, smart home</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large btn-calculate" onclick="calculateFootprint()">
+                    Calculate My Footprint
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results-container" style="display: none;">
+            <div class="results-header">
+                <h2>Your Carbon Footprint Results</h2>
+                <div id="sustainabilityBadge" class="badge-container"></div>
+                <button class="btn btn-secondary" onclick="resetCalculator()">Recalculate</button>
+            </div>
+
+            <div class="results-main">
+                <div class="result-card result-card-primary">
+                    <div class="result-label">Your Annual Carbon Footprint</div>
+                    <div class="result-value" id="totalFootprint">0</div>
+                    <div class="result-unit">tons CO₂/year</div>
+                    <div class="result-comparison" id="comparison"></div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Per Person</div>
+                    <div class="result-value" id="perPerson">0</div>
+                    <div class="result-unit">tons CO₂/year</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">vs. Sustainable Target</div>
+                    <div class="result-value" id="vsTarget">0%</div>
+                    <div class="result-unit">above target</div>
                 </div>
             </div>
 
-            <!-- Results Section -->
-            <div id="results" class="results-container" style="display: none;">
-                <div class="results-header">
-                    <h2>Your Carbon Footprint Results</h2>
-                    <button class="btn btn-secondary" onclick="resetCalculator()">Recalculate</button>
-                </div>
-
-                <div class="results-main">
-                    <div class="result-card result-card-primary">
-                        <div class="result-label">Your Annual Carbon Footprint</div>
-                        <div class="result-value" id="totalFootprint">0</div>
-                        <div class="result-unit">tons CO₂/year</div>
-                        <div class="result-comparison" id="comparison"></div>
-                    </div>
-
-                    <div class="result-card">
-                        <div class="result-label">Per Person</div>
-                        <div class="result-value" id="perPerson">0</div>
-                        <div class="result-unit">tons CO₂/year</div>
-                    </div>
-
-                    <div class="result-card">
-                        <div class="result-label">vs. Sustainable Target</div>
-                        <div class="result-value" id="vsTarget">0%</div>
-                        <div class="result-unit">above target</div>
-                    </div>
-                </div>
-
-                <div class="breakdown-section">
-                    <h3>Emissions Breakdown</h3>
-                    <div class="chart-container">
-                        <canvas id="breakdownChart"></canvas>
-                    </div>
-                </div>
-
-                <div id="recommendations" class="recommendations-section"></div>
-
-                <!-- History Section -->
-                <div class="history-section" style="margin-top: var(--spacing-2xl);">
-                    <div class="history-header">
-                        <h3>Calculation History</h3>
-                        <button class="btn btn-secondary" onclick="clearHistory()">Clear History</button>
-                    </div>
-                    <div class="chart-container">
-                        <canvas id="historyChart"></canvas>
-                    </div>
-                    <div id="historyList" class="history-list"></div>
-                </div>
-
-                <!-- Export Section -->
-                <div class="export-section" style="margin-top: var(--spacing-xl); text-align: center;">
-                    <button class="btn btn-primary" onclick="window.print()">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M6 9V2H18V9M6 18H4C3.46957 18 2.96086 17.7893 2.58579 17.4142C2.21071 17.0391 2 16.5304 2 16V11C2 10.4696 2.21071 9.96086 2.58579 9.58579C2.96086 9.21071 3.46957 9 4 9H20C20.5304 9 21.0391 9.21071 21.4142 9.58579C21.7893 9.96086 22 10.4696 22 11V16C22 16.5304 21.7893 17.0391 21.4142 17.4142C21.0391 17.7893 20.5304 18 20 18H18M6 14H18V22H6V14Z"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        Export to PDF
-                    </button>
+            <div class="breakdown-section">
+                <h3>Emissions Breakdown</h3>
+                <div class="chart-container">
+                    <canvas id="breakdownChart"></canvas>
                 </div>
             </div>
+
+            <div id="recommendations" class="recommendations-section"></div>
+
+            <!-- History Section -->
+            <div class="history-section" style="margin-top: var(--spacing-2xl);">
+                <div class="history-header">
+                    <h3>Calculation History</h3>
+                    <button class="btn btn-secondary" onclick="clearHistory()">Clear History</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="historyChart"></canvas>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+
+            <!-- Export Section -->
+            <div class="export-section" style="margin-top: var(--spacing-xl); text-align: center;">
+                <button class="btn btn-primary" onclick="generatePDFReport()">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M6 9V2H18V9M6 18H4C3.46957 18 2.96086 17.7893 2.58579 17.4142C2.21071 17.0391 2 16.5304 2 16V11C2 10.4696 2.21071 9.96086 2.58579 9.58579C2.96086 9.21071 3.46957 9 4 9H20C20.5304 9 21.0391 9.21071 21.4142 9.58579C21.7893 9.96086 22 10.4696 22 11V16C22 16.5304 21.7893 17.0391 21.4142 17.4142C21.0391 17.7893 20.5304 18 20 18H18M6 14H18V22H6V14Z"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Download Report Card
+                </button>
+            </div>
+        </div>
         </div>
     </section>
 
